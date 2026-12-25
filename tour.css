@@ -1,0 +1,86 @@
+/* The guided tour (web/tour.js): a dimmed page with one part lit up, and a card. */
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+}
+
+.tour-spot {
+  position: fixed;
+  border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgba(30, 24, 48, .58);
+  outline: 3px solid var(--lavender);
+  transition: left .2s, top .2s, width .2s, height .2s;
+  pointer-events: none;
+}
+
+.tour-layer:has(.tour-spot[hidden]) { background: rgba(30, 24, 48, .58); }
+
+.tour-card {
+  position: fixed;
+  width: min(360px, calc(100vw - 32px));
+  padding: 18px 18px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+
+.tour-card.centered {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tour-figure {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
+  object-fit: contain;
+  margin: 4px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tour-card h3 {
+  margin: 0 0 6px;
+  font-family: Petrona, Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.tour-card p { margin: 0 0 12px; line-height: 1.45; }
+
+.tour-card .tour-count {
+  margin: 0 0 4px;
+  color: var(--lavender);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-actions span { flex: 1; }
+
+/* Phones: the card sits at the bottom, clear of what it points at. */
+@media (max-width: 640px) {
+  /* Room under a plot's last section (Plot preferences) to scroll it above the card. */
+  body.touring .drawer {
+    padding-bottom: 60vh;
+  }
+  .tour-figure {
+    max-height: 22vh;
+  }
+  .tour-card:not(.centered) {
+    left: 16px !important;
+    right: 16px;
+    top: auto !important;
+    bottom: 16px;
+    width: auto;
+  }
+}
